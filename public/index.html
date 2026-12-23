@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172e35">
+  <title>WahidChat — Ruang Percakapan</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app"><div class="loading">Memuat WahidChat…</div></div>
+  <div id="overlay"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>WahidChat memerlukan JavaScript untuk menampilkan percakapan.</noscript>
+  <script>
+    window.addEventListener('error',function(){
+      var loading=document.querySelector('#app .loading');
+      if(loading)loading.textContent='WahidChat gagal dimuat. Periksa jalur aplikasi dan layanan Node.js di hosting.';
+    },true);
+  </script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
